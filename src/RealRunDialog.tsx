@@ -1,0 +1,6 @@
+import React,{useState} from 'react';
+export function RealRunDialog({steps,duration,onConfirm,onClose}:{steps:number;duration:number;onConfirm:(token:string)=>Promise<void>;onClose:()=>void}){
+ const [token,setToken]=useState('');const [checked,setChecked]=useState(false);const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+ const submit=async()=>{setBusy(true);setError('');try{await onConfirm(token);}catch(e){setError(e instanceof Error?e.message:'実機実行を開始できませんでした');}finally{setBusy(false);}};
+ return <div className="modal"><section className="panel preview-dialog" role="dialog" aria-modal="true" aria-label="実機実行の確認"><h2>実機実行の確認</h2><p>展開後{steps}命令・指定時間{duration}秒。実機用の上限は100命令、20秒、移動0.2m/s、旋回30°/sです。</p><p>運営者が周囲と独立した停止手段を確認してから承認してください。ソフトウェア停止だけでは機体の停止を保証できません。</p><label><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/> 運営者が実機・周囲・停止手段を確認した</label><label>運営者承認コード <input type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} aria-label="運営者承認コード"/></label>{error&&<p role="alert">{error}</p>}<div className="connection-actions"><button onClick={onClose} disabled={busy}>取り消す</button><button className="primary" disabled={!checked||!token||busy} onClick={()=>void submit()}>実機プログラムを開始</button></div></section></div>;
+}

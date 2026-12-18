@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({timeout:30000,retries:0,expect:{timeout:5000},testDir:'tests/e2e',workers:1,use:{baseURL:'http://127.0.0.1:8000',launchOptions:{executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']}},webServer:{command:'.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000',url:'http://127.0.0.1:8000/api/health',reuseExistingServer:true}});
